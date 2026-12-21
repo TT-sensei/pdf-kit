@@ -29,6 +29,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .hero-note{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;max-width:360px}
 .hero-note strong{display:block;margin-bottom:4px}
 .hero-note span{color:var(--muted);font-size:14px}
+.hero-navi{display:flex;align-items:center;gap:10px;padding:10px 15px 10px 8px;background:linear-gradient(135deg,#fff,#f7f9ff);border-color:#dfe5f5;border-radius:20px;overflow:hidden;max-width:420px}
+.hero-navi img{width:86px;height:100px;object-fit:contain;align-self:flex-end;margin-top:8px;flex:none}
+.tool-navi-hint{display:flex;align-items:center;gap:10px;margin:14px 2px 0;color:var(--muted);font-size:14px}
+.tool-navi-hint img{width:54px;height:63px;object-fit:contain;flex:none}
 
 .tool-search{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow)}
 .tool-search label{font-weight:800;white-space:nowrap}
@@ -161,6 +165,8 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 @media(max-width:700px){
   .app-shell{padding:16px 13px 34px}
   .hero h1{font-size:32px}
+  .hero-navi{max-width:none;width:100%}
+  .hero-navi img{width:72px;height:84px}
   .tool-grid{grid-template-columns:1fr}
   .file-row{grid-template-columns:52px minmax(0,1fr)}
   .file-thumb{width:52px;height:52px}
