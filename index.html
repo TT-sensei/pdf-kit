@@ -1,1 +1,203 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f8fa"><meta name="description" content="PDF・画像を、もっとかんたんに。ブラウザ内でPDFと画像を変換するファイル工房。"><title>ファイル工房 | PDF・画像を、もっとかんたんに。</title><link rel="stylesheet" href="https://tt-sensei.github.io/edu-effects/css/edu-effects.css"><link rel="stylesheet" href="style.css"></head><body><header class="site-header"><div class="header-inner"><button class="brand" type="button" data-home><span class="brand-mark">▦</span><span><strong>ファイル工房</strong><small>PDF・画像を、もっとかんたんに。</small></span></button><div class="privacy-pill">🔒 ファイルはブラウザ内で処理</div></div></header><main class="app-shell"><section id="home-view" class="view active"><div class="hero"><div><p class="eyebrow">先生のためのファイルツール</p><h1>ファイル工房</h1><p>PDF・画像を、もっとかんたんに。</p></div><div class="hero-navi"><img src="https://raw.githubusercontent.com/TT-sensei/navi-character-/main/assets/web/characters/kai/expressions/01-normal-smile.webp" alt="ナビキャラクターのカイ" loading="lazy"><div><strong>先生のファイル仕事を、ちょっと楽に。</strong><span>選んだファイルはこのあと確認できます。</span></div></div></div><p class="tool-order-note">最近使った機能が先に表示されます。この端末のブラウザに保存されます。</p><div class="tool-search"><label for="tool-search">機能を検索</label><input id="tool-search" type="search" placeholder="例：回転、結合、画像、ページ番号" autocomplete="off"><span id="tool-search-count" aria-live="polite">13件の機能</span></div><p id="tool-search-empty" class="tool-search-empty" hidden>該当する機能がありません。別の言葉で検索してください。</p><div class="tool-grid"><a class="tool-card workflow-entry" href="workflow.html"><span class="tool-icon doc">PDF＋</span><span><strong>まとめて加工</strong><small>結合・文字入れ・面付け・ページ番号・画像保存を一連の流れで</small></span><span class="arrow">›</span></a><a class="tool-card" href="pdf-extract.html"><span class="tool-icon doc">PDF⇩</span><span><strong>PDF → 画像・テキスト</strong><small>PDFからページ画像や文字を取り出す</small></span><span class="arrow">›</span></a><button class="tool-card" type="button" data-tool="pdf-image"><span class="tool-icon pdf">PDF</span><span><strong>PDF → 画像</strong><small>PNG・JPG・WebPに変換</small></span><span class="arrow">›</span></button><button class="tool-card" type="button" data-tool="image-webp"><span class="tool-icon image">IMG</span><span><strong>画像 → WebP</strong><small>画像を軽くしてWeb用に</small></span><span class="arrow">›</span></button><button class="tool-card" type="button" data-tool="image-pdf"><span class="tool-icon doc">PDF</span><span><strong>画像 → PDF</strong><small>画像をまとめてPDFに</small></span><span class="arrow">›</span></button><button class="tool-card" type="button" data-tool="pdf-merge"><span class="tool-icon doc">PDF+</span><span><strong>PDFを結合</strong><small>複数のPDFを1つにまとめる</small></span><span class="arrow">›</span></button><button class="tool-card" type="button" data-tool="pdf-split"><span class="tool-icon pdf">PDF÷</span><span><strong>PDFを分割</strong><small>ページごと・範囲ごとに分ける</small></span><span class="arrow">›</span></button><a class="tool-card" href="advanced.html?tool=rotate"><span class="tool-icon pdf">PDF↻</span><span><strong>PDFを回転</strong><small>ページの向きを変更</small></span><span class="arrow">›</span></a><a class="tool-card" href="advanced.html?tool=nup"><span class="tool-icon pdf">2→1</span><span><strong>2・4ページ → 1枚</strong><small>印刷しやすくまとめる</small></span><span class="arrow">›</span></a><a class="tool-card" href="advanced.html?tool=organize"><span class="tool-icon doc">PDF☷</span><span><strong>PDF整理</strong><small>削除・抽出・並べ替え</small></span><span class="arrow">›</span></a><a class="tool-card" href="advanced.html?tool=text"><span class="tool-icon doc">Aa</span><span><strong>PDFに文字を入れる</strong><small>文字を追加してプレビュー</small></span><span class="arrow">›</span></a><a class="tool-card" href="advanced.html?tool=page-numbers"><span class="tool-icon doc">1/2</span><span><strong>ページ番号を追加</strong><small>ページ番号と総ページ数を入れる</small></span><span class="arrow">›</span></a><a class="tool-card" href="advanced.html?tool=compress"><span class="tool-icon pdf">PDF↓</span><span><strong>PDFを軽量化</strong><small>PDFの容量を小さくする</small></span><span class="arrow">›</span></a></div><div class="local-note"><span>✓ ブラウザ内で処理</span><span>✓ アップロード不要</span><span>✓ 会員登録不要</span></div></section><section id="tool-view" class="view" hidden><div class="tool-header"><button class="back-button" type="button" data-home>← トップへ</button><div><p class="eyebrow" id="tool-step-label">① ファイルを入れる</p><h2 id="tool-title">PDF → 画像</h2></div></div><div class="stepper"><span class="step active">① ファイルを入れる</span><span class="step">② 設定する</span><span class="step">③ 変換する</span><span class="step">④ 保存する</span></div><div id="drop-zone" class="drop-zone" tabindex="0" role="button"><div class="drop-icon">＋</div><strong>ここにファイルをドロップ</strong><span>または</span><button id="file-button" class="primary-button" type="button">ファイルを選択</button><small id="file-hint">PDFを選択してください</small><input id="file-input" type="file" hidden></div><div id="files-panel" class="panel selected-files-panel" hidden></div><div class="tool-navi-hint"><img src="https://raw.githubusercontent.com/TT-sensei/navi-character-/main/assets/web/characters/kai/expressions/07-encouraging.webp" alt="" loading="lazy"><span>ファイルを確認したら、その下の設定で変換方法を選べます。</span></div><div id="settings-panel" class="panel" hidden></div><div id="progress-panel" class="panel progress-panel" hidden></div><div id="result-panel" class="panel result-panel" hidden></div><div id="error-panel" class="error-panel" hidden></div></section></main><footer class="site-footer">ファイル工房 · ブラウザ内処理で、学校のファイル仕事をシンプルに</footer><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script><script type="module" src="js/app-v2.js"></script></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fb">
+<meta name="description" content="PDF・画像を、もっとかんたんに。ブラウザ内で完結する先生のためのファイル工房。">
+<title>ファイル工房 | PDF・画像を、もっとかんたんに。</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="brand" type="button" id="brand-home">
+      <span class="brand-mark" aria-hidden="true">▦</span>
+      <span><strong>ファイル工房</strong><small>PDF・画像を、もっとかんたんに。</small></span>
+    </button>
+    <div class="header-badges">
+      <span class="privacy-pill">🔒 ファイルはブラウザ内で処理</span>
+      <span class="privacy-pill offline-pill" id="offline-pill" hidden>オフラインでも使えます</span>
+    </div>
+  </div>
+</header>
+
+<main class="app-shell">
+  <!-- ホーム -->
+  <section id="home-view">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">先生のためのファイルツール</p>
+        <h1>ファイル工房</h1>
+        <p class="hero-sub">PDF・画像を、もっとかんたんに。ファイルは1つずつ追加できて、あとから足しても消えません。</p>
+      </div>
+      <div class="hero-note">
+        <strong>先生のファイル仕事を、ちょっと楽に。</strong>
+        <span>設定やレシピはこの端末に覚えます。ファイル自体は、あなたが選んだときだけ履歴に残ります。</span>
+      </div>
+    </div>
+
+    <div class="tool-search">
+      <label for="tool-search">機能を検索</label>
+      <input id="tool-search" type="search" placeholder="例：回転、結合、写真、ページ番号、パスワード" autocomplete="off">
+      <span id="tool-search-count" aria-live="polite"></span>
+    </div>
+    <p id="tool-search-empty" class="empty-note" hidden>該当する機能がありません。別の言葉で検索してください。</p>
+    <p class="tool-order-note">最近使った機能が先に表示されます。</p>
+    <div id="tool-grid" class="tool-grid"></div>
+
+    <section id="history-panel" class="panel" hidden>
+      <div class="panel-head">
+        <h3>最近のファイル履歴</h3>
+        <button class="secondary-button small" type="button" id="history-clear">履歴を全部消す</button>
+      </div>
+      <p class="muted">あなたが「履歴に残す」を選んだファイルだけを、この端末の中に保存しています。共用パソコンでは、使い終わったら消してください。</p>
+      <div id="history-list"></div>
+    </section>
+
+    <div class="local-note">
+      <span>✓ ブラウザ内で処理</span><span>✓ アップロード不要</span><span>✓ 会員登録不要</span><span>✓ 一度開けばオフラインでも</span>
+    </div>
+  </section>
+
+  <!-- ツール画面 -->
+  <section id="tool-view" hidden>
+    <div class="tool-header">
+      <button class="back-button" type="button" id="back-home">← トップへ</button>
+      <div>
+        <p class="eyebrow" id="tool-eyebrow">ツール</p>
+        <h2 id="tool-title"></h2>
+        <p class="tool-desc" id="tool-desc"></p>
+      </div>
+    </div>
+
+    <div class="stepper" aria-hidden="true">
+      <span class="step active">① ファイルを入れる</span>
+      <span class="step">② 設定する</span>
+      <span class="step">③ 実行する</span>
+      <span class="step">④ 保存する</span>
+    </div>
+
+    <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="ファイルを選択、またはここへドロップ">
+      <div class="drop-icon" aria-hidden="true">＋</div>
+      <strong>ここにファイルをドロップ</strong>
+      <span>または</span>
+      <button id="file-button" class="primary-button" type="button">ファイルを選択</button>
+      <small id="file-hint"></small>
+      <small class="drop-sub">1つずつ追加できます。複数選択・ドラッグ＆ドロップ・貼り付け（Ctrl+V）も使えます。あとから足しても、前のファイルと設定は消えません。</small>
+      <input id="file-input" type="file" hidden multiple>
+    </div>
+
+    <section id="files-panel" class="panel" hidden>
+      <div class="panel-head">
+        <h3>入れたファイル <span id="files-summary" class="muted"></span></h3>
+        <div class="panel-actions">
+          <button class="secondary-button small" type="button" id="add-more">＋ ファイルを追加</button>
+          <button class="secondary-button small danger" type="button" id="clear-files">すべて外す</button>
+        </div>
+      </div>
+      <div id="files-list"></div>
+      <label class="check-row history-check">
+        <input type="checkbox" id="keep-history">
+        <span><strong>この端末に履歴として残す</strong><small>次回、トップ画面から呼び出せます。共用パソコンでは、子どもの写真などが残らないよう、必要なときだけ選んでください。</small></span>
+      </label>
+    </section>
+
+    <section id="organize-panel" class="panel" hidden>
+      <h3>ページの並び</h3>
+      <p class="muted">サムネイルをタップすると「外す／戻す」が切り替わります。←→ボタンで順番を変えられます。</p>
+      <div id="organize-grid" class="organize-grid"></div>
+    </section>
+
+    <section id="recipe-panel" class="panel" hidden>
+      <h3>加工の流れ（レシピ）</h3>
+      <p class="muted">上から順に実行します。よく使う流れは名前を付けて保存でき、次回はファイルを選ぶだけです。</p>
+      <div id="recipe-steps"></div>
+      <div class="recipe-add">
+        <select id="recipe-add-select" aria-label="追加する加工"></select>
+        <button class="secondary-button" type="button" id="recipe-add-button">＋ 加工を追加</button>
+      </div>
+      <div class="recipe-save">
+        <input id="recipe-name" type="text" placeholder="レシピ名（例：配布資料づくり）">
+        <button class="secondary-button" type="button" id="recipe-save-button">この流れを保存</button>
+        <select id="recipe-load-select" aria-label="保存したレシピ"></select>
+        <button class="secondary-button small danger" type="button" id="recipe-delete-button">レシピを消す</button>
+      </div>
+    </section>
+
+    <section id="signature-panel" class="panel" hidden>
+      <h3>署名・はんこ</h3>
+      <p class="muted">下の枠に指やマウスで書くか、はんこの画像を選んでください。これは画像を貼る機能で、正式な電子署名ではありません。</p>
+      <canvas id="signature-pad" width="640" height="240"></canvas>
+      <div class="panel-actions">
+        <button class="secondary-button small" type="button" id="signature-clear">書き直す</button>
+        <button class="secondary-button small" type="button" id="signature-image-button">はんこ画像を選ぶ</button>
+        <input id="signature-image-input" type="file" accept="image/*" hidden>
+        <span id="signature-image-name" class="muted"></span>
+      </div>
+    </section>
+
+    <section id="settings-panel" class="panel" hidden>
+      <div class="panel-head">
+        <h3>設定</h3>
+        <div class="panel-actions">
+          <select id="preset-select" aria-label="プリセット"></select>
+          <button class="secondary-button small" type="button" id="preset-save">プリセット保存</button>
+          <button class="secondary-button small danger" type="button" id="preset-delete">消す</button>
+        </div>
+      </div>
+      <p class="muted">設定はこの端末に自動で覚えます。よく使う組み合わせはプリセットにできます。</p>
+      <div id="settings-form" class="settings-form"></div>
+      <details class="naming-box">
+        <summary>出力ファイル名の付け方</summary>
+        <div class="settings-form" id="naming-form"></div>
+      </details>
+      <div class="run-row">
+        <button id="run-button" class="primary-button big" type="button">実行する</button>
+        <span class="muted keyboard-hint">Ctrl+Enterで実行 / Escで中止</span>
+      </div>
+    </section>
+
+    <section id="progress-panel" class="panel" hidden aria-live="polite">
+      <div class="panel-head">
+        <h3 id="progress-label">処理中…</h3>
+        <button class="secondary-button small danger" type="button" id="cancel-button">中止する</button>
+      </div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+      <p class="muted" id="progress-detail"></p>
+    </section>
+
+    <section id="error-panel" class="error-panel" hidden role="alert"></section>
+
+    <section id="result-panel" class="panel" hidden aria-live="polite">
+      <div class="panel-head">
+        <h3>できました</h3>
+        <button class="primary-button small" type="button" id="download-zip" hidden>ZIPでまとめて保存</button>
+      </div>
+      <div id="compare-box" hidden>
+        <h4>処理前と処理後（1ページ目）</h4>
+        <div class="compare-grid">
+          <figure><img id="compare-before" alt="処理前"><figcaption>処理前</figcaption></figure>
+          <figure><img id="compare-after" alt="処理後"><figcaption>処理後</figcaption></figure>
+        </div>
+      </div>
+      <div id="result-list"></div>
+      <div id="extract-text-box" hidden>
+        <h4>取り出したテキスト</h4>
+        <textarea id="extract-text" class="text-output" readonly></textarea>
+        <button class="secondary-button small" type="button" id="copy-text">テキストをコピー</button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer">ファイル工房 · ブラウザ内処理で、学校のファイル仕事をシンプルに</footer>
+<div id="toast" class="toast" hidden role="status"></div>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

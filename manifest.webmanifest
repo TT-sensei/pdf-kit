@@ -1,0 +1,11 @@
+{
+  "name": "ファイル工房",
+  "short_name": "ファイル工房",
+  "description": "PDF・画像を、もっとかんたんに。ブラウザ内で完結する先生のためのファイルツール。",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#2563eb",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
